@@ -30,5 +30,10 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build-tests --output-on-failure
 
+      - name: Check shell script syntax
+        run: |
+          bash -n tools/build_ps4_boot.sh
+          bash -n tools/ps4/package-waw.sh
+
       - name: Check repository contains no game data or build outputs
         run: python3 tools/check_no_game_files.py
