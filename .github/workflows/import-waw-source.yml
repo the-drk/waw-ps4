@@ -1,0 +1,41 @@
+name: Import WaW PS4 bring-up source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-waw-source
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import the bring-up branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch waw-ps4-port https://github.com/the-drk/mw3-recomp.git /tmp/mw3-waw
+          rsync -a --delete             --exclude='.git/'             --exclude='README.md'             --exclude='docs/PS4-WAW.md'             --exclude='assets/icon.svg'             --exclude='.github/workflows/'             /tmp/mw3-waw/ ./
+
+      - name: Commit imported source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to import."
+            exit 0
+          fi
+          git commit -m "Import World at War PS4 bring-up source"
+          git push origin HEAD:main
