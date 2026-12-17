@@ -32,7 +32,10 @@ ps4_cmake -S . -B ~/ps4kit-build/build/waw-boot -G Ninja \
   -DMW3_PS4_SIMDE=/path/to/XenonRecomp/thirdparty/simde
 
 cmake --build ~/ps4kit-build/build/waw-boot --parallel 2
+# ps4_kit_app writes eboot.bin to waw_ps4_boot_eboot/ by default.
 bash tools/ps4/package-waw.sh
+# If your ps4-kit version uses a different output directory:
+# WAW_STAGE=/absolute/path/to/stage bash tools/ps4/package-waw.sh
 ```
 
 The `MW3_PS4_*` variable names are retained by the existing build integration for compatibility with the MW3 build scripts.
