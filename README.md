@@ -54,7 +54,7 @@ The WaW-specific build notes and current command-line outline are in **[docs/PS4
 
 The detailed original bring-up notes remain in the source branch at [`docs/WAW-BRINGUP.md`](https://github.com/the-drk/mw3-recomp/blob/waw-ps4-port/docs/WAW-BRINGUP.md). They document Xbox 360 executable analysis and host-side observations; they are not proof of PS4 compatibility.
 
-A supported build requires the appropriate PS4 toolchain and your own legally obtained game copy. **This repository does not include game executables, assets, extracted game data, generated game code or copyrighted content.** Do not commit or upload those files, including recompilation outputs derived from the game.
+A supported build requires the appropriate PS4 toolchain and your own legally obtained game copy. **This repository excludes retail game executables, extracted game data, generated game code and recompilation outputs.** It does contain documentation artwork and screenshots; review their provenance and licensing before redistributing those media files. Do not commit or upload game files or generated code derived from the game.
 
 ## Development workflow
 
