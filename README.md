@@ -19,7 +19,7 @@
 
 This repository is the dedicated home for the **Call of Duty: World at War (2008) PS4 port**. It is intended to separate WaW-specific development from the MW3 project while retaining the existing recompilation/runtime foundation.
 
-**Repository migration status:** the import workflow is committed at `.github/workflows/import-waw-source.yml`. Run it once from the repository's **Actions → Import WaW PS4 bring-up source → Run workflow** page to copy the tracked source tree from the original `waw-ps4-port` branch into this repository. The workflow preserves this repository's custom README, WaW bring-up guide and icon, and deliberately does not import the source branch's unrelated workflow definitions. Until that workflow run completes successfully, this repository remains a documentation scaffold rather than a standalone buildable checkout.
+**Repository migration status:** source import completed successfully via GitHub Actions on 17 December 2026. The tracked source tree from the original `waw-ps4-port` branch is now present in this repository. The import preserves this repository's custom README, WaW bring-up guide and icon, and excludes the source branch's workflow definitions.
 
 The original source branch is [`waw-ps4-port` in `the-drk/mw3-recomp`](https://github.com/the-drk/mw3-recomp/tree/waw-ps4-port). Its latest bring-up commit introduces a WaW-specific PS4 target, per-title data/log paths, a direct Nazi Zombies launch marker, title-gate tests and a packaging script.
 
@@ -27,11 +27,11 @@ The original source branch is [`waw-ps4-port` in `the-drk/mw3-recomp`](https://g
 
 | Area | Status |
 |---|---|
-| Dedicated WaW PS4 CMake target | Implemented in original source branch; not yet migrated here |
-| WaW title definitions and XEX checker selection | Implemented in original source branch; not yet migrated here |
-| Per-title data directory and boot log naming | Implemented in original source branch; not yet migrated here |
-| Optional direct Nacht der Untoten launch marker | Implemented in original source branch; not yet migrated here |
-| Host-side title-gate tests | Added in original source branch; not yet run from this repository |
+| Dedicated WaW PS4 CMake target | Imported from original source branch |
+| WaW title definitions and XEX checker selection | Imported from original source branch |
+| Per-title data directory and boot log naming | Imported from original source branch |
+| Optional direct Nacht der Untoten launch marker | Imported from original source branch |
+| Host-side title-gate tests | Imported from original source branch; not yet run here |
 | PS4 build | **Not yet compiled** |
 | PS4 console boot / gameplay | **Not yet tested** |
 | Performance, stability and compatibility | Unknown |
@@ -58,7 +58,7 @@ A supported build requires the appropriate PS4 toolchain and your own legally ob
 
 ## Development workflow
 
-1. Run the manual source-import workflow and review the imported tree before treating this repository as buildable.
+1. Review the imported source tree and verify the build inputs/toolchain before attempting a build.
 2. Keep changes WaW-specific where practical; share generic runtime fixes only when they are genuinely title-agnostic.
 3. Add or update tests for title selection, data paths and boot behavior.
 4. Run the available host tests and record their exact results.
