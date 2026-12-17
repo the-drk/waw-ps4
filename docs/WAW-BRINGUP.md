@@ -8,7 +8,7 @@ the executable, not run) or **open**.
 
 Nothing from the disc is in the repository: `waw/`, `ppc_waw/`, `ppc_waw_mp/`
 and the switch tables are git-ignored (`tools/check_no_game_files.py`).
-Evidence is in `C:\Users\solim\mw3-android-work\private-captures\waw\`.
+Run evidence and capture files are kept outside this public repository; private workstation paths are intentionally omitted.
 
 ## The disc
 
