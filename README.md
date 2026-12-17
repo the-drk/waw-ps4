@@ -19,7 +19,7 @@
 
 This repository is the dedicated home for the **Call of Duty: World at War (2008) PS4 port**. It is intended to separate WaW-specific development from the MW3 project while retaining the existing recompilation/runtime foundation.
 
-**Repository migration status:** this initial commit contains the project README, bring-up notes and custom SVG insignia only. The implementation source from the original `waw-ps4-port` branch has **not yet been mirrored into this repository**. Until that source migration is completed, this is a documentation scaffold, not a standalone buildable checkout.
+**Repository migration status:** the import workflow is committed at `.github/workflows/import-waw-source.yml`. Run it once from the repository's **Actions → Import WaW PS4 bring-up source → Run workflow** page to copy the tracked source tree from the original `waw-ps4-port` branch into this repository. The workflow preserves this repository's custom README, WaW bring-up guide and icon, and deliberately does not import the source branch's unrelated workflow definitions. Until that workflow run completes successfully, this repository remains a documentation scaffold rather than a standalone buildable checkout.
 
 The original source branch is [`waw-ps4-port` in `the-drk/mw3-recomp`](https://github.com/the-drk/mw3-recomp/tree/waw-ps4-port). Its latest bring-up commit introduces a WaW-specific PS4 target, per-title data/log paths, a direct Nazi Zombies launch marker, title-gate tests and a packaging script.
 
@@ -58,7 +58,7 @@ A supported build requires the appropriate PS4 toolchain and your own legally ob
 
 ## Development workflow
 
-1. Migrate and review the WaW implementation source before treating this repository as buildable.
+1. Run the manual source-import workflow and review the imported tree before treating this repository as buildable.
 2. Keep changes WaW-specific where practical; share generic runtime fixes only when they are genuinely title-agnostic.
 3. Add or update tests for title selection, data paths and boot behavior.
 4. Run the available host tests and record their exact results.
