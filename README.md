@@ -13,29 +13,31 @@
 </p>
 
 > [!WARNING]
-> **Experimental and not yet validated on PS4 hardware.** The current branch adds a World at War build target and title-specific boot/package plumbing. It has not yet been compiled for PS4 or run on a console. Do not interpret host-side tests or code inspection as evidence of a working PS4 build.
+> **Experimental and not yet validated on PS4 hardware.** The bring-up commit adds a World at War build target and title-specific boot/package plumbing. It has not yet been compiled for PS4 or run on a console. Do not interpret host-side tests or code inspection as evidence of a working PS4 build.
 
 ## Project
 
-This repository is the dedicated home for the **Call of Duty: World at War (2008) PS4 port**. It separates WaW-specific development from the MW3 project while retaining the existing recompilation/runtime foundation.
+This repository is the dedicated home for the **Call of Duty: World at War (2008) PS4 port**. It is intended to separate WaW-specific development from the MW3 project while retaining the existing recompilation/runtime foundation.
 
-The initial source is the `waw-ps4-port` branch of [`the-drk/mw3-recomp`](https://github.com/the-drk/mw3-recomp/tree/waw-ps4-port). The branch currently introduces a WaW-specific PS4 target, per-title data/log paths, a direct Nazi Zombies launch marker, title-gate tests and a packaging script.
+**Repository migration status:** this initial commit contains the project README, bring-up notes and custom SVG insignia only. The implementation source from the original `waw-ps4-port` branch has **not yet been mirrored into this repository**. Until that source migration is completed, this is a documentation scaffold, not a standalone buildable checkout.
+
+The original source branch is [`waw-ps4-port` in `the-drk/mw3-recomp`](https://github.com/the-drk/mw3-recomp/tree/waw-ps4-port). Its latest bring-up commit introduces a WaW-specific PS4 target, per-title data/log paths, a direct Nazi Zombies launch marker, title-gate tests and a packaging script.
 
 ## Current status
 
 | Area | Status |
 |---|---|
-| Dedicated WaW PS4 CMake target | Implemented in source branch |
-| WaW title definitions and XEX checker selection | Implemented in source branch |
-| Per-title data directory and boot log naming | Implemented in source branch |
-| Optional direct Nacht der Untoten launch marker | Implemented in source branch |
-| Host-side title-gate tests | Added; results should be checked in the current checkout |
+| Dedicated WaW PS4 CMake target | Implemented in original source branch; not yet migrated here |
+| WaW title definitions and XEX checker selection | Implemented in original source branch; not yet migrated here |
+| Per-title data directory and boot log naming | Implemented in original source branch; not yet migrated here |
+| Optional direct Nacht der Untoten launch marker | Implemented in original source branch; not yet migrated here |
+| Host-side title-gate tests | Added in original source branch; not yet run from this repository |
 | PS4 build | **Not yet compiled** |
 | PS4 console boot / gameplay | **Not yet tested** |
 | Performance, stability and compatibility | Unknown |
 | Multiplayer / DLC maps | Not part of the current package scope |
 
-Status above describes the bring-up commit, not a release-ready port.
+Status above describes the original bring-up commit, not a release-ready port.
 
 ## Technical direction
 
@@ -50,17 +52,18 @@ Status above describes the bring-up commit, not a release-ready port.
 
 The WaW-specific build notes and current command-line outline are in **[docs/PS4-WAW.md](docs/PS4-WAW.md)**.
 
-The existing bring-up notes are maintained in the original development branch at [`docs/WAW-BRINGUP.md`](https://github.com/the-drk/mw3-recomp/blob/waw-ps4-port/docs/WAW-BRINGUP.md). They document the Xbox 360 executable analysis and host-side observations; they are not proof of PS4 compatibility.
+The detailed original bring-up notes remain in the source branch at [`docs/WAW-BRINGUP.md`](https://github.com/the-drk/mw3-recomp/blob/waw-ps4-port/docs/WAW-BRINGUP.md). They document Xbox 360 executable analysis and host-side observations; they are not proof of PS4 compatibility.
 
 A supported build requires the appropriate PS4 toolchain and your own legally obtained game copy. **This repository does not include game executables, assets, extracted game data, generated game code or copyrighted content.** Do not commit or upload those files, including recompilation outputs derived from the game.
 
 ## Development workflow
 
-1. Keep changes WaW-specific where practical; share generic runtime fixes only when they are genuinely title-agnostic.
-2. Add or update tests for title selection, data paths and boot behavior.
-3. Run the available host tests and record their exact results.
-4. Do not mark a feature as PS4-working until it has been built and exercised on actual hardware.
-5. Include logs and reproducible steps in issues and pull requests. Remove personal paths and any proprietary game data before sharing.
+1. Migrate and review the WaW implementation source before treating this repository as buildable.
+2. Keep changes WaW-specific where practical; share generic runtime fixes only when they are genuinely title-agnostic.
+3. Add or update tests for title selection, data paths and boot behavior.
+4. Run the available host tests and record their exact results.
+5. Do not mark a feature as PS4-working until it has been built and exercised on actual hardware.
+6. Include logs and reproducible steps in issues and pull requests. Remove personal paths and any proprietary game data before sharing.
 
 ## Related projects
 
