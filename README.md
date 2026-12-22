@@ -17,7 +17,7 @@
 </p>
 
 > [!WARNING]
-> **Experimental — no successful PS4 cross-build, package installation, console boot, or gameplay has been verified yet.** The milestones below describe completed source integration, build-system work, and host-side validation. They are not evidence of a working PS4 release.
+> **Experimental — no PS4 console installation, boot, or gameplay has been verified yet.** The PS4 cross-build (`waw_ps4_boot` with `MW3_PS4_RENDER=ON` / Mesa RADV), `check-oelf` validation, `eboot.bin` (`39 MB`), and FPKG (`WAWT00001`, `84 MB`) have all succeeded locally against a verified USA/Europe `default.xex`. Hardware execution on a PS4 remains untested.
 
 ## What this project is
 
@@ -25,11 +25,11 @@ This repository is the dedicated development home for bringing **Call of Duty: W
 
 The work builds on the existing MW3 recompilation foundation while introducing a separate WaW title configuration. The intention is to keep the two games independently selectable, independently packaged, and isolated in their runtime data and logs.
 
-This is an active research and engineering project—not a ready-to-install port. The repository does not distribute the game, its executable, extracted assets, or generated game code.
+This is an active research and engineering project—not a ready-to-install port. The repository does not distribute the game, its executable, extracted assets, generated game code, `eboot.bin`, or `.pkg` files.
 
 ## Milestones achieved
 
-The following milestones have been completed in the source repository:
+The following milestones have been completed:
 
 ### 1. Repository separation and source migration
 - [x] Created a dedicated `the-drk/waw-ps4` repository.
@@ -46,6 +46,7 @@ The following milestones have been completed in the source repository:
 - [x] Separated WaW boot logging from MW3 logging.
 - [x] Gated MW3-specific guest hooks where they are not appropriate for WaW.
 - [x] Added an optional direct-launch marker for Nacht der Untoten.
+- [x] Removed remaining hardcoded `/data/mw3-ps4` log paths and added `PS4_THREAD_PREFIX` (`"waw"` / `"mw3"`).
 
 ### 3. Packaging and build-helper fixes
 - [x] Corrected the default WaW staging directory to match the PS4 app build output.
@@ -55,14 +56,21 @@ The following milestones have been completed in the source repository:
 
 ### 4. Host-side validation and repository hygiene
 - [x] Added a GitHub Actions host-validation workflow.
-- [x] Configured the asset-free CMake test build.
+- [x] Configured the asset-free CMake test build (including `ps4-guest-memory-waw-test` and WaW `boot-compile` targets).
 - [x] Added CTest execution and shell-script syntax checks.
 - [x] Added a repository audit for game data, build output, and Git LFS payloads.
-- [x] Recorded a successful host-validation run: **32 tests passed, 0 failed**.
-- [x] Recorded a successful repository audit: **1,418 tracked files**, with no detected game data, build output, or LFS payloads in that validation run.
+- [x] Verified host validation locally: **33 tests passed, 0 failed**.
 - [x] Removed private workstation paths from the public bring-up documentation.
 
-**Latest confirmed host-validation run:** [Run #50010662561](https://github.com/the-drk/waw-ps4/actions/runs/50010662561). This confirms the host-side checks at that point in the repository history; it does not certify every later commit or a PS4 build.
+### 5. First PS4 cross-build and FPKG packaging (private local build)
+- [x] Verified USA/Europe `default.xex` with `tools/check_waw_xex.py`.
+- [x] Generated `ppc_waw` using patched `XenonRecomp` (`patches/xenonrecomp-mw2.patch`): **0 switch-case errors, 0 unrecognized instructions, 43,626 functions, 238 kernel imports, 0 undefined non-import symbols**.
+- [x] Built `ps4-kit` sysroot with static `libc++ 21` / `libc++abi 21`, `libz.a`, and **Mesa 26.0.8 RADV** (all 16 static libraries, 35 PS4 patches + `u_qsort.h` TLS fallback for OpenOrbis v0.5.4).
+- [x] Configured and compiled `waw_ps4_boot` (`MW3_PS4_RENDER=ON`, `-DPS4_KIT_NETFS=OFF`): **456/456 objects compiled cleanly**.
+- [x] Linked with `-lkernel_sys` (for OpenOrbis v0.5.4 `sceKernelJit*` symbols), generated `eboot.bin` (`39 MB`), and passed `check-oelf` (`segments OK`).
+- [x] Built `PkgTool.Core` (.NET 8) and packaged `IV0000-WAWT00001_00-WAWBOOT000000000.pkg` (`84 MB`, title ID `WAWT00001`, v`00.01`).
+
+**Confirmed host-validation CI run:** [Run #50010662561](https://github.com/the-drk/waw-ps4/actions/runs/50010662561) (plus local 33/33 pass after commit `6fcc015`).
 
 ## Current project status
 
@@ -71,28 +79,39 @@ The following milestones have been completed in the source repository:
 | Dedicated repository and source migration | Complete |
 | WaW-specific CMake target | Integrated |
 | Title selection and runtime isolation | Integrated |
-| WaW data and log paths | Integrated |
+| WaW data, log, and thread-name isolation | Complete |
 | Optional Nacht der Untoten launch marker | Integrated |
-| Packaging helper and stage-path fixes | Implemented; package not produced |
-| Host-side tests | Passed in the confirmed CI run |
-| Shell syntax and repository hygiene checks | Passed in the confirmed CI run |
-| PS4 cross-compilation and linking | **Not yet verified** |
-| FPKG generation and installation | **Not yet verified** |
-| PS4 application boot | **Not yet verified** |
-| Campaign, Zombies, rendering, audio and input on PS4 | **Not yet verified** |
+| Host-side tests (33/33) | Passed |
+| Shell syntax and repository hygiene checks | Passed |
+| Recompilation (`ppc_waw`, 43,626 functions) | **Verified locally** (0 errors) |
+| PS4 cross-compilation, linking, and `check-oelf` | **Verified locally** (`eboot.bin`, `39 MB`) |
+| FPKG generation (`WAWT00001` v`00.01`) | **Verified locally** (`84 MB`) |
+| PS4 installation and application boot | **Not yet verified on hardware** |
+| Campaign, Zombies, rendering, audio and input on PS4 | **Not yet verified on hardware** |
 | Performance and stability on PS4 | **Unknown** |
 
 ## Architecture and technical direction
 
 - **Separate title selection:** WaW is selected with `PS4_GAME=waw`; MW3 remains the default path.
-- **Dedicated runtime identity:** WaW uses its own title definitions, data directory, boot log, and package title ID.
-- **Controlled code sharing:** generic runtime functionality can be shared, while MW3-specific guest-address hooks must remain title-gated.
+- **Dedicated runtime identity:** WaW uses its own title definitions, data directory, boot log, thread prefix, and package title ID.
+- **Controlled code sharing:** generic runtime functionality can be shared, while MW3-specific guest-address hooks remain title-gated.
 - **Incremental validation:** configure → compile/link → package → install → boot → menu → campaign/Zombies → input/audio/rendering → stability.
 - **Reproducible evidence:** hardware results should include the commit SHA, PS4 model, firmware, build configuration, and relevant logs.
 
-## Build and bring-up
+## How to build and run on PS4
 
-Start with the [PS4 World at War bring-up guide](docs/PS4-WAW.md). It documents the current build inputs, configuration, staging directory, packaging command, runtime data layout, and hardware validation checklist.
+Start with the [PS4 World at War bring-up guide](docs/PS4-WAW.md) for full toolchain setup, OpenOrbis v0.5.4 notes, and the hardware validation checklist.
+
+### Steps to run the game on your PS4
+1. **Install the FPKG** (`IV0000-WAWT00001_00-WAWBOOT000000000.pkg`, built locally from your own `default.xex`) on a PS4 that can install homebrew packages.
+2. **Copy your extracted World at War disc files** to `/data/waw-ps4/game/` (including `default.xex`).
+3. **Launch `COD WaW`**:
+   - By default, the game starts at the menus.
+   - To launch **Nacht der Untoten** directly, create an empty marker file at `/data/waw-ps4/zombies` before launching (remove it to return to normal startup).
+4. **Collect logs after the first run:**
+   - `/data/waw-ps4/waw-boot.log`
+   - `/data/waw-ps4/boot-trace.log`
+   - Any crash log emitted by `ps4-kit`
 
 The [technical research notes](docs/WAW-BRINGUP.md) contain detailed upstream executable/recompilation research and Windows/Android observations. Those observations belong to the inherited research/runtime foundation; **they must not be interpreted as PS4 compatibility results**.
 
@@ -100,11 +119,12 @@ A PS4 cross-build requires private local inputs that are intentionally not store
 
 ## Next milestones
 
-- [ ] Configure the WaW target with the local PS4 toolchain and required private inputs.
-- [ ] Resolve the first compiler and linker failures.
-- [ ] Produce a valid WaW EBOOT.
-- [ ] Generate an FPKG and install it on the target PS4.
-- [ ] Verify application startup and reach the main menu.
+- [x] Configure the WaW target with the local PS4 toolchain and required private inputs.
+- [x] Resolve compiler and linker failures.
+- [x] Produce a valid WaW EBOOT (`eboot.bin`, `check-oelf` OK).
+- [x] Generate an FPKG (`WAWT00001` v`00.01`).
+- [ ] Install the FPKG on a target PS4 and verify application startup.
+- [ ] Reach the main menu.
 - [ ] Attempt a campaign level and Nacht der Untoten.
 - [ ] Validate rendering, controller input, audio, save behavior, and repeated launches.
 - [ ] Measure frame pacing, memory use, and stability.
