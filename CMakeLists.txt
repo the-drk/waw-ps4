@@ -39,6 +39,14 @@ if(BUILD_TESTING)
         target_link_libraries(ps4-guest-memory-test PRIVATE Threads::Threads)
         add_test(NAME ps4-guest-memory-test COMMAND ps4-guest-memory-test)
         set_tests_properties(ps4-guest-memory-test PROPERTIES TIMEOUT 60)
+        add_executable(ps4-guest-memory-waw-test tests/ps4/guest_memory_ps4_test.cpp
+                       runtime/ps4/guest_memory_ps4.cpp)
+        target_include_directories(ps4-guest-memory-waw-test PRIVATE
+            "${CMAKE_SOURCE_DIR}/tests/ps4/fake-waw" "${CMAKE_SOURCE_DIR}/runtime")
+        target_compile_definitions(ps4-guest-memory-waw-test PRIVATE MW3_TITLE=1 WAW_TITLE=1 MW2_NO_LOGGING=1)
+        target_link_libraries(ps4-guest-memory-waw-test PRIVATE Threads::Threads)
+        add_test(NAME ps4-guest-memory-waw-test COMMAND ps4-guest-memory-waw-test)
+        set_tests_properties(ps4-guest-memory-waw-test PROPERTIES TIMEOUT 60)
     endif()
     # Which game a PS4 package is (runtime/ps4/title_gate.h): MW3 keeps its
     # shipped paths and hooks, World at War gets its own folder and none of

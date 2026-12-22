@@ -8,6 +8,7 @@
 #include <limits>
 #include <new>
 #include "ps4_kit_diag.h"
+#include "ps4/title_gate.h"
 
 extern "C" int pthread_getthreadid_np(void);
 extern "C" void* mw3_scePthreadSelf(void) __asm__("scePthreadSelf");
@@ -37,7 +38,7 @@ namespace
 void platform::Initialise() { g_main = ThreadId(); }
 uint32_t platform::ThreadId() { return uint32_t(pthread_getthreadid_np()); }
 bool platform::IsMainThread() { return g_main && ThreadId() == g_main; }
-void platform::SetThreadName(const char* name) { ps4_kit_name_thread(name ? name : "mw3"); }
+void platform::SetThreadName(const char* name) { ps4_kit_name_thread(name ? name : PS4_THREAD_PREFIX); }
 void platform::LowerThreadPriority() { Priority(700); }
 void platform::IdleThreadPriority() { Priority(767); }
 // The kit's pthread_create wrapper gives threads access to the app's cores.

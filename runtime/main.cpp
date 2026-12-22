@@ -309,7 +309,7 @@ int mw2::Run(int argc, char** argv)
     LOGI("PS4 visual mode: %s; anisotropy=%s sharpen=%s; original scene lighting retained",
          visual.enabled ? "remastered-inspired clarity v2" : "00.35 baseline visuals",
          env::Text("MW2_ANISOTROPY"), env::Text("MW2_SHARPEN"));
-    LOGI("PS4 visual experiments: grade=%s shadowScale=%llu; replacements=/data/mw3-ps4/replace unless overridden",
+    LOGI("PS4 visual experiments: grade=%s shadowScale=%llu; replacements=" PS4_DATA_ROOT "/replace unless overridden",
          env::Text("MW2_VISUAL_GRADE"), static_cast<unsigned long long>(env::Number("MW2_SHADOW_SCALE", 1)));
 #endif
     if (!kept.empty()) LOGI("settings: %s", kept.c_str());

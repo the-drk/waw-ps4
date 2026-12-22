@@ -91,7 +91,7 @@ namespace ps4audio
         const int volume = sceAudioOutSetVolume(handle, 3, volumes);
         LOGI("ps4 audio: main output handle=%08X, 48000 Hz stereo float, 256 samples, volume=%08X", unsigned(handle), unsigned(volume));
         { std::lock_guard guard(lock); ready = true; }
-        if (!platform::StartThread(Output, nullptr, 2 * 1024 * 1024, "mw3-audio-out"))
+        if (!platform::StartThread(Output, nullptr, 2 * 1024 * 1024, PS4_THREAD_PREFIX "-audio-out"))
         {
             { std::lock_guard guard(lock); ready = false; }
             sceAudioOutClose(handle);

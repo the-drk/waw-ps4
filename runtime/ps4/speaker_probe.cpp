@@ -78,9 +78,9 @@ namespace ps4speaker
         errno = 0;
         const int marker = access(PS4_DATA_ROOT "/test-controller-speaker", F_OK);
         const int error = marker < 0 ? errno : 0;
-        LOGI("speaker test v2: marker /data/mw3-ps4/test-controller-speaker present=%u errno=%d", marker == 0 ? 1u : 0u, error);
+        LOGI("speaker test v2: marker " PS4_DATA_ROOT "/test-controller-speaker present=%u errno=%d", marker == 0 ? 1u : 0u, error);
         if (marker != 0) return;
-        const bool started = platform::StartThread(Worker, nullptr, 256 * 1024, "mw3-speaker-test");
+        const bool started = platform::StartThread(Worker, nullptr, 256 * 1024, PS4_THREAD_PREFIX "-speaker-test");
         LOGI("speaker test v2: worker start=%u", started ? 1u : 0u);
     }
 }

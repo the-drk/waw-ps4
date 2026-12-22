@@ -18,11 +18,13 @@
 #define PS4_LOG_NAME "waw-boot.log"
 #define PS4_APP_NAME "waw_ps4_boot"
 #define PS4_GAME_LABEL "WaW"
+#define PS4_THREAD_PREFIX "waw"
 #else
 #define PS4_DATA_ROOT "/data/mw3-ps4"
 #define PS4_LOG_NAME "mw3-boot.log"
 #define PS4_APP_NAME "mw3_ps4_boot"
 #define PS4_GAME_LABEL "MW3"
+#define PS4_THREAD_PREFIX "mw3"
 #endif
 
 #if defined(MW3_TITLE) && !defined(MW3_TITLE_MP) && !defined(WAW_TITLE) && defined(MW3_PS4_BOOT)

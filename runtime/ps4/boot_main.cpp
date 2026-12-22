@@ -175,7 +175,7 @@ int main()
         ps4_boot_trace(PS4_GAME_LABEL " start: zombies marker present, Nacht der Untoten after start-up");
     }
 #endif
-    if (!platform::StartThread(Deadline, nullptr, 2 * 1024 * 1024, "mw3-progress")) return 1;
+    if (!platform::StartThread(Deadline, nullptr, 2 * 1024 * 1024, PS4_THREAD_PREFIX "-progress")) return 1;
     char app[] = PS4_APP_NAME;
     char xex[] = PS4_DATA_ROOT "/game/default.xex";
     char game[] = PS4_DATA_ROOT "/game";

@@ -29,6 +29,7 @@ int main()
     Check(Same(PS4_LOG_NAME, "waw-boot.log"), "WaW log name");
     Check(Same(PS4_APP_NAME, "waw_ps4_boot"), "WaW app name");
     Check(Same(PS4_GAME_LABEL, "WaW"), "WaW trace label");
+    Check(Same(PS4_THREAD_PREFIX, "waw"), "WaW thread prefix");
 #ifdef PS4_MW3_CAMPAIGN_HOOKS
     Check(false, "WaW must not get MW3's campaign hooks (they name MW3 guest addresses)");
 #endif
@@ -39,6 +40,7 @@ int main()
     Check(Same(PS4_LOG_NAME, "mw3-boot.log"), "MW3 log name unchanged");
     Check(Same(PS4_APP_NAME, "mw3_ps4_boot"), "MW3 app name unchanged");
     Check(Same(PS4_GAME_LABEL, "MW3"), "MW3 trace label unchanged");
+    Check(Same(PS4_THREAD_PREFIX, "mw3"), "MW3 thread prefix unchanged");
 #ifndef PS4_MW3_CAMPAIGN_HOOKS
     Check(false, "MW3 campaign must keep its guest hooks");
 #endif
