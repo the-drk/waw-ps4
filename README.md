@@ -104,7 +104,9 @@ Start with the [PS4 World at War bring-up guide](docs/PS4-WAW.md) for full toolc
 
 ### Steps to run the game on your PS4
 1. **Install the FPKG** (`IV0000-WAWT00001_00-WAWBOOT000000000.pkg`, built locally from your own `default.xex`) on a PS4 that can install homebrew packages.
-2. **Copy your extracted World at War disc files** to `/data/waw-ps4/game/` (including `default.xex`).
+2. **Provide game files (automatic `.iso` extraction or pre-extracted folder):**
+   - **Automatic (recommended):** copy any retail region *Call of Duty: World at War* Xbox 360 `.iso` (title ID `4156081C`) into `/data/waw-ps4/`. On first launch, the app automatically detects the `.iso` and extracts it into `/data/waw-ps4/game/`.
+   - **Manual:** copy your extracted World at War disc files directly to `/data/waw-ps4/game/` (including `default.xex`).
 3. **Launch `COD WaW`**:
    - By default, the game starts at the menus.
    - To launch **Nacht der Untoten** directly, create an empty marker file at `/data/waw-ps4/zombies` before launching (remove it to return to normal startup).

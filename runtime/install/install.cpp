@@ -670,6 +670,60 @@ namespace
             // was recompiled from.
 #ifdef MW2_VERSION_TU0
             if (Sha256(bytes) != title.sha256) { error = WrongDisc(title.xex, bytes); return false; }
+#elif defined(MW3_PS4_BOOT)
+            const std::string digest = Sha256(bytes);
+#if defined(WAW_TITLE)
+            // Accept any valid retail World at War disc region/pressing whose
+            // XEX2 header matches title ID 0x4156081C during PS4 ISO extraction.
+            install::xex::Info info{};
+            if (!install::xex::ReadInfo(bytes, info))
+            {
+                error = std::string(title.xex) + " is not an Xbox 360 executable.";
+                return false;
+            }
+            if (info.titleId != kTitleId)
+            {
+                char text[160];
+                std::snprintf(text, sizeof(text),
+                              "This is not %s (title %08X).",
+                              kTitleName, info.titleId);
+                error = text;
+                return false;
+            }
+            if (digest != title.disc)
+            {
+                char text[160];
+                std::snprintf(text, sizeof(text),
+                              "install: accepted %s disc (title %08X, v%u, %.8s) for PS4 extraction",
+                              kTitleName, info.titleId, info.version, digest.c_str());
+                LOGI("%s", text);
+            }
+#else
+            // Retail packagings of the same iw5sp_ship.exe build (v2, v8, v22):
+            // all share the same entry point and 128 jump tables in MW3.toml.
+            const bool supported =
+                digest == title.disc ||
+                digest == "d90bc8d93b7b8f6001ead8330271196a6ef7a5c2e4a9e9b63118f47d58a05912" ||
+                digest == "e94de720373d668a2bd592dfc74339bfbbc98cca993176fcd055b1449633bcd1" ||
+                digest == "92dfe77a9297aaab5a108c462b2d855d6c720ca81364191ef74e302090d11f51";
+            if (!supported)
+            {
+                install::xex::Info info{};
+                if (install::xex::ReadInfo(bytes, info))
+                {
+                    char text[160];
+                    std::snprintf(text, sizeof(text),
+                                  "Unsupported %s disc (title %08X, v%u, %.8s).",
+                                  kTitleName, info.titleId, info.version, digest.c_str());
+                    error = text;
+                }
+                else
+                {
+                    error = WrongDisc(title.xex, bytes);
+                }
+                return false;
+            }
+#endif
 #else
             if (Sha256(bytes) != title.disc) { error = WrongDisc(title.xex, bytes); return false; }
 #endif

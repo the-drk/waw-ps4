@@ -62,7 +62,9 @@ When building against upstream **OpenOrbis v0.5.4** (instead of PacBrew's packag
 ## Console data layout & running the game
 
 1. Install the locally built FPKG (`IV0000-WAWT00001_00-WAWBOOT000000000.pkg`) on your PS4.
-2. Copy your own extracted World at War disc files to:
+2. Provide your World at War disc data in one of two ways:
+   - **Automatic all-region `.iso` extraction:** drop any retail region *Call of Duty: World at War* Xbox 360 `.iso` (verified by XEX2 header and title ID `0x4156081C`) into `/data/waw-ps4/`. On first launch, `waw_ps4_boot` detects it, tracks progress with `/data/waw-ps4/game/.iso-extracting`, and extracts it into `/data/waw-ps4/game/`.
+   - **Pre-extracted folder:** copy your own extracted World at War disc files directly to:
 
 ```
 /data/waw-ps4/game/
